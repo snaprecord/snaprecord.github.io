@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SnapRecord 是一款专为 macOS 与 Windows 打造的一站式桌面录屏、专业截图、长截图拼接与桌面效率微件工具。" />
+  <title>SnapRecord — 录屏、截图与桌面效率，一栏掌控</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="SnapRecord 首页">
+        <img src="./assets/logo.png" alt="SnapRecord Logo" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">SnapRecord</span>
+        <span class="brand-version">v1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features" class="nav-link">核心能力</a>
+        <a href="#showcase" class="nav-link">界面实拍</a>
+        <a href="#widgets" class="nav-link">桌面微件</a>
+        <a href="#architecture" class="nav-link">原生架构</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="切换深浅色主题"
+          title="切换深浅色主题"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="#showcase" class="btn btn-primary btn-sm nav-cta">浏览界面</a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="展开导航菜单"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端抽屉菜单 -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#features" class="mobile-nav-link">核心能力</a>
+      <a href="#showcase" class="mobile-nav-link">界面实拍</a>
+      <a href="#widgets" class="mobile-nav-link">桌面微件</a>
+      <a href="#architecture" class="mobile-nav-link">原生架构</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏 Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-badge reveal">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>macOS &amp; Windows 双端原生桌面效率工具</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          录屏、截图与桌面效率，<br />
+          <span class="text-gradient">一栏掌控。</span>
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          将 4K 60FPS 多模式录屏、滚动长截图与实时批注、AI 虚拟背景摄像头，以及剪切板历史、农历日历与系统状态栏监控融于一体——轻巧静默，按下热键即刻就绪。
+        </p>
+
+        <div class="hero-actions reveal">
+          <!-- macOS 下载（支持选择 Apple 芯片 / Intel 芯片） -->
+          <div class="download-dropdown" id="macDownloadDropdown">
+            <button
+              type="button"
+              class="btn btn-primary btn-lg download-trigger"
+              id="btnDownloadMac"
+              aria-haspopup="menu"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"></path>
+              </svg>
+              <span>下载 macOS 版</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="download-menu" id="macDownloadMenu" role="menu" hidden>
+              <button type="button" class="download-option" role="menuitem" data-download="mac-arm64" data-arch="arm">
+                <span class="option-main">
+                  <span class="option-title">Apple 芯片</span>
+                  <span class="option-badge" id="badgeMacArm" hidden>当前设备</span>
+                </span>
+                <span class="option-sub">适用于 M 系列芯片 (arm64 · .dmg)</span>
+              </button>
+              <button type="button" class="download-option" role="menuitem" data-download="mac-x64" data-arch="x86">
+                <span class="option-main">
+                  <span class="option-title">Intel 芯片</span>
+                  <span class="option-badge" id="badgeMacIntel" hidden>当前设备</span>
+                </span>
+                <span class="option-sub">适用于 Intel 处理器 (x64 · .dmg)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Windows 下载 -->
+          <button
+            type="button"
+            class="btn btn-secondary btn-lg"
+            id="btnDownloadWin"
+            data-download="win-x64"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.55 10.35 4.5v7.1H3V5.55zm8.25-1.18L21 3v8.6h-9.75V4.37zM3 12.4h7.35v7.1L3 18.45V12.4zm8.25 0H21V21l-9.75-1.37V12.4z"></path>
+            </svg>
+            <span>下载 Windows 版</span>
+          </button>
+        </div>
+
+        <div class="hero-platforms reveal">
+          <span class="platform-pill">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"></path>
+            </svg>
+            macOS (Swift 原生扩展)
+          </span>
+          <span class="platform-dot" aria-hidden="true">·</span>
+          <span class="platform-pill">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.55 10.35 4.5v7.1H3V5.55zm8.25-1.18L21 3v8.6h-9.75V4.37zM3 12.4h7.35v7.1L3 18.45V12.4zm8.25 0H21V21l-9.75-1.37V12.4z"></path>
+            </svg>
+            Windows (C# 原生扩展)
+          </span>
+        </div>
+
+        <!-- 真实应用界面主视觉：一体化桌面沉浸舞台 -->
+        <div class="hero-stage reveal">
+          <div class="hero-desktop-stage">
+            <!-- 模拟桌面顶部状态栏（含 SnapRecord 原生监控条 + 主题切换） -->
+            <div class="stage-menubar">
+              <div class="stage-menubar-left">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <span class="stage-brand-text">SnapRecord 桌面工作台</span>
+              </div>
+              <div class="stage-menubar-right">
+                <div class="stage-mini-monitor" aria-hidden="true">
+                  <img src="./assets/logo.png" alt="" width="15" height="15" />
+                  <span class="sm-net"><b class="sm-up">↑</b> 368KB/s</span>
+                  <span class="sm-net"><b class="sm-down">↓</b> 8.65MB/s</span>
+                  <span class="sm-sep">·</span>
+                  <span>CPU 6%</span>
+                  <span class="sm-sep">·</span>
+                  <span class="sm-weather">
+                    <img src="./assets/weather-sun.png" alt="" width="14" height="14" />
+                    <span>晴 9°C</span>
+                  </span>
+                </div>
+                <button type="button" class="inline-theme-switch" id="heroThemeSwitch">
+                  切换浅色 / 暗黑
+                </button>
+              </div>
+            </div>
+
+            <!-- 舞台内容区：悬浮主控条 + 双真实窗口立体排布 -->
+            <div class="stage-canvas">
+              <div class="stage-floating-bar">
+                <img
+                  src="./assets/screenshots/home-bar-dark.png"
+                  data-dark="./assets/screenshots/home-bar-dark.png"
+                  data-light="./assets/screenshots/home-bar-light.png"
+                  alt="SnapRecord 主控悬浮条界面"
+                  class="hero-bar-img lightbox-trigger"
+                  id="heroBarImg"
+                />
+              </div>
+
+              <div class="stage-windows">
+                <figure class="stage-win">
+                  <div class="stage-win-frame">
+                    <img
+                      src="./assets/screenshots/screenshot-demo-dark.png"
+                      data-dark="./assets/screenshots/screenshot-demo-dark.png"
+                      data-light="./assets/screenshots/screenshot-demo-light.png"
+                      alt="SnapRecord 屏幕截图与实时标注：支持矩形、直线箭头、序号标注、马赛克打码与长截图"
+                      class="lightbox-trigger"
+                    />
+                  </div>
+                  <figcaption>屏幕截图与实时标注 · 选区微调与全套矢量工具</figcaption>
+                </figure>
+
+                <figure class="stage-win">
+                  <div class="stage-win-frame">
+                    <img
+                      src="./assets/screenshots/setup-record-dark.png"
+                      data-dark="./assets/screenshots/setup-record-dark.png"
+                      data-light="./assets/screenshots/setup-record-light.png"
+                      alt="SnapRecord 录制准备面板：支持系统声音、麦克风、摄像头画中画与分辨率帧率调节"
+                      class="lightbox-trigger"
+                    />
+                  </div>
+                  <figcaption>多源录制准备 · 音视频与画中画自由组合</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关键数据亮点条 -->
+    <section class="stats-strip" aria-label="核心规格亮点">
+      <div class="container stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-value">4K · 60 FPS</div>
+          <div class="stat-label">原始像素灵活输出，多档画质可选</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value">6 大录制模式</div>
+          <div class="stat-label">全屏 / 区域 / 窗口 / 摄像头 / 纯音频</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value">智能长截图</div>
+          <div class="stat-label">自动滚动拼接，智能去除吸顶栏</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value">Swift &amp; C#</div>
+          <div class="stat-label">原生编译系统模块，低占用高响应</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心功能 Bento Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">核心能力</span>
+          <h2 class="section-title">为高效屏幕创作与日常工作流而生</h2>
+          <p class="section-desc">
+            告别在多个零散软件之间反复切换。SnapRecord 用一致的原生设计语言，<br />覆盖录制、截图、标注与整理全流程。
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- 卡片 1: 专业多模式录屏 (宽卡) -->
+          <article class="bento-card bento-wide reveal">
+            <div class="card-icon card-icon-blue">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <h3>六大模式音视频录制</h3>
+            <p>
+              支持多显示器全屏录制、自由拖拽区域录制、精准窗口内容录制、窗口局部区域录制，以及独立摄像头与纯声音录制。系统扬声器内录与麦克风人声可独立调节采样率（16 / 32 / 48 kHz）实时混录，基于 Mediabunny 高效封装输出。
+            </p>
+            <div class="tag-list">
+              <span class="tag">多显示器切换</span>
+              <span class="tag">最高 4K 60FPS</span>
+              <span class="tag">系统声音 + 麦克风</span>
+              <span class="tag">状态栏原生计时条</span>
+              <span class="tag">随时暂停 / 恢复</span>
+            </div>
+          </article>
+
+          <!-- 卡片 2: 屏幕截图与长截图 -->
+          <article class="bento-card reveal">
+            <div class="card-icon card-icon-gold">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+                <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+              </svg>
+            </div>
+            <h3>专业截图 &amp; 智能长截图</h3>
+            <p>
+              内置像素级放大镜与选区微调；支持手动或自动滚动拼接长截图，具备吸顶栏智能检测去除与实时缩略图预览，一键保存到本地或复制为文件。
+            </p>
+            <div class="tag-list">
+              <span class="tag">自动滚动长图</span>
+              <span class="tag">吸顶栏去除</span>
+              <span class="tag">PNG / JPG / 阴影</span>
+            </div>
+          </article>
+
+          <!-- 卡片 3: 实时画板批注 -->
+          <article class="bento-card reveal">
+            <div class="card-icon card-icon-emerald">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </div>
+            <h3>截图与录屏双场景批注</h3>
+            <p>
+              自研矢量标注引擎，支持矩形、椭圆、直线、箭头、自由曲线、荧光高亮笔、步骤序号、文字与马赛克打码；不仅可用于截图，更支持在录屏过程中随时开启“边录边画”。
+            </p>
+            <div class="tag-list">
+              <span class="tag">10+ 标注工具</span>
+              <span class="tag">工具栏拖拽排序</span>
+              <span class="tag">录屏实时批注</span>
+            </div>
+          </article>
+
+          <!-- 卡片 4: AI 虚拟背景画中画 -->
+          <article class="bento-card reveal">
+            <div class="card-icon card-icon-purple">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 8-6 4 6 4V8Z"></path>
+                <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+              </svg>
+            </div>
+            <h3>AI 虚拟背景与摄像头画中画</h3>
+            <p>
+              集成 MediaPipe 端侧人像分割模型，无需绿幕即可实时背景虚化或替换虚拟背景；画中画悬浮窗支持自由调整宽高、圆角（圆形/圆角矩形）、边框粗细与颜色。
+            </p>
+            <div class="tag-list">
+              <span class="tag">端侧 AI 抠像</span>
+              <span class="tag">背景虚化 / 替换</span>
+              <span class="tag">自定义边框圆角</span>
+            </div>
+          </article>
+
+          <!-- 卡片 5: 屏幕贴图与全屏预览 -->
+          <article class="bento-card reveal">
+            <div class="card-icon card-icon-cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="17" x2="12" y2="22"></line>
+                <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path>
+              </svg>
+            </div>
+            <h3>桌面贴图 (Pin) 与沉浸预览</h3>
+            <p>
+              将任意截图一键置顶“钉”在屏幕最前方，支持自由拖拽、滚轮缩放与快捷复制，对照设计稿、比对文档或记录临时信息极其趁手；内置全屏高清图片查看器。
+            </p>
+            <div class="tag-list">
+              <span class="tag">置顶贴图参考</span>
+              <span class="tag">锚点无级缩放</span>
+              <span class="tag">全屏高清预览</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 真实界面交互展厅 -->
+    <section class="section section-alt" id="showcase">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">界面实拍</span>
+          <h2 class="section-title">所见即所得的克制美学</h2>
+          <p class="section-desc">
+            以下均为从运行中的 SnapRecord 桌面端直接截取的 2x Retina 真实画面，<br />点击右侧图片可放大查看细节。
+          </p>
+        </div>
+
+        <div class="showcase-shell reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="界面实拍切换">
+            <button
+              type="button"
+              class="showcase-tab is-active"
+              role="tab"
+              aria-selected="true"
+              data-src-dark="./assets/screenshots/setup-demo-dark.png"
+              data-src-light="./assets/screenshots/setup-demo-light.png"
+              data-title="录制准备与捕获源配置"
+              data-desc="一目了然地勾选系统声音、麦克风与摄像头画中画，支持多显示器自由切换，快速调节输出分辨率、目标帧率与编码清晰度。"
+            >
+              <span class="tab-title">录制准备面板</span>
+              <span class="tab-sub">捕获源 · 分辨率 · 帧率与清晰度</span>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              aria-selected="false"
+              data-src-dark="./assets/screenshots/screenshot-demo-dark.png"
+              data-src-light="./assets/screenshots/screenshot-demo-light.png"
+              data-title="屏幕截图与实时标注"
+              data-desc="精准选区微调，支持纵向/横向滚动长截图与桌面贴图 (Pin)，内置矩形、箭头、文字、步骤序号、荧光高亮与马赛克打码全套标注工具。"
+            >
+              <span class="tab-title">屏幕截图与标注</span>
+              <span class="tab-sub">选区微调 · 滚动长图 · 全套矢量标注</span>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              aria-selected="false"
+              data-src-dark="./assets/screenshots/camera-demo-dark.png"
+              data-src-light="./assets/screenshots/camera-demo-light.png"
+              data-title="摄像头画中画与 AI 虚拟背景"
+              data-desc="集成 MediaPipe 端侧人像分割，无需绿幕即可切换现代办公、温馨客厅、自然森林等内置预设或背景虚化，画中画圆角与边框自由定制。"
+            >
+              <span class="tab-title">摄像头与虚拟背景</span>
+              <span class="tab-sub">画中画外观 · MediaPipe 实时抠像</span>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              aria-selected="false"
+              data-src-dark="./assets/screenshots/monitor-demo-dark.png"
+              data-src-light="./assets/screenshots/monitor-demo-light.png"
+              data-title="原生状态栏系统监控"
+              data-desc="Swift / C# 原生常驻 macOS 菜单栏与 Windows 任务栏，实时呈现上下行网速、CPU、内存与温度，支持上下/左右双排版及颜色字号定制。"
+            >
+              <span class="tab-title">系统状态监控</span>
+              <span class="tab-sub">菜单栏 / 任务栏原生常驻 · 实时网速</span>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              aria-selected="false"
+              data-src-dark="./assets/screenshots/clipboard-showcase-dark.png"
+              data-src-light="./assets/screenshots/clipboard-showcase-light.png"
+              data-title="智能剪贴板历史（光标跟随呼出）"
+              data-desc="自动记录文本、图片与文件路径，支持按类型筛选与关键词检索；按下快捷键在输入光标处瞬时呼出，上下切换回车一键粘贴。"
+            >
+              <span class="tab-title">剪贴板历史</span>
+              <span class="tab-sub">文本 · 图片 · 文件分类检索与一键粘贴</span>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              aria-selected="false"
+              data-src-dark="./assets/screenshots/weather-showcase-dark.png"
+              data-src-light="./assets/screenshots/weather-showcase-light.png"
+              data-title="实时天气与 7 日趋势预报"
+              data-desc="自动定位所在城市并常驻状态栏显示，点击即可展开实时温度风力、逐小时平滑温度曲线，以及支持联动切换的未来 7 天趋势预报。"
+            >
+              <span class="tab-title">实时天气预报</span>
+              <span class="tab-sub">逐小时曲线 · 未来 7 天趋势联动</span>
+            </button>
+          </div>
+
+          <div class="showcase-viewer">
+            <div class="viewer-stage">
+              <img
+                src="./assets/screenshots/setup-demo-dark.png"
+                data-dark="./assets/screenshots/setup-demo-dark.png"
+                data-light="./assets/screenshots/setup-demo-light.png"
+                alt="SnapRecord 界面实拍"
+                id="showcaseImg"
+                class="viewer-img lightbox-trigger"
+              />
+            </div>
+            <div class="viewer-meta">
+              <div>
+                <h3 id="showcaseTitle">录制准备与捕获源配置</h3>
+                <p id="showcaseDesc">一目了然地勾选系统声音、麦克风与摄像头画中画，支持多显示器自由切换，快速调节输出分辨率、目标帧率与编码清晰度。</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="viewerZoomBtn">
+                查看大图
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 桌面效率微件 -->
+    <section class="section" id="widgets">
+      <div class="container">
+        <div class="widgets-layout">
+          <div class="widgets-visual reveal">
+            <div class="calendar-frame">
+              <img
+                src="./assets/screenshots/calendar-view-dark.png"
+                data-dark="./assets/screenshots/calendar-view-dark.png"
+                data-light="./assets/screenshots/calendar-view-light.png"
+                alt="SnapRecord 日历提醒真实界面：显示实时时钟、实时天气、公历与农历节气"
+                class="lightbox-trigger"
+              />
+            </div>
+          </div>
+
+          <div class="widgets-content">
+            <div class="section-header section-header-left reveal">
+              <span class="section-kicker">桌面微件生态</span>
+              <h2 class="section-title">不止于录屏，更是贴身效率助手</h2>
+              <p class="section-desc">
+                常驻系统托盘与状态栏，把高频桌面工具轻量化集成在一起，无需再为日历、剪贴板、网速和天气安装四五个后台软件。
+              </p>
+            </div>
+
+            <div class="widget-list">
+              <div class="widget-item reveal">
+                <div class="widget-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <div>
+                  <h3>农历日历与日程弹窗提醒</h3>
+                  <p>完整支持公历、农历、二十四节气与传统节日显示；随时添加待办与定时提醒，到点独立弹窗提示不遗漏。</p>
+                </div>
+              </div>
+
+              <div class="widget-item reveal">
+                <div class="widget-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>智能剪贴板历史（光标跟随呼出）</h3>
+                  <p>自动记录文本、图片与文件路径，支持按类型筛选、关键词检索与键盘上下切换；按下快捷键自动在当前输入光标处呼出，回车一键粘贴。</p>
+                </div>
+              </div>
+
+              <div class="widget-item reveal">
+                <div class="widget-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3>状态栏系统监控与实时天气</h3>
+                  <p>原生常驻顶部菜单栏或底部任务栏，实时呈现 CPU、内存占用、上下行网速与当前城市气温天气，点击即可展开多日天气详情。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技术架构 -->
+    <section class="section section-alt" id="architecture">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">工程底座</span>
+          <h2 class="section-title">现代化前端交互 + 双端原生系统能力</h2>
+          <p class="section-desc">
+            将 Web 生态的敏捷界面表现力与 Swift / C# 原生底层性能相结合，解决 Electron 应用在屏幕采集、窗口识别、光标定位与状态栏渲染上的痛点。
+          </p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card reveal">
+            <div class="arch-badge">渲染与交互层</div>
+            <h3>Electron 38 + React 18 + TypeScript</h3>
+            <p>多窗口低延迟协作架构，独立渲染主控栏、批注画布、贴图窗与桌面微件，丝滑响应深浅主题同步。</p>
+          </div>
+
+          <div class="arch-card reveal">
+            <div class="arch-badge">音视频与 AI 引擎</div>
+            <h3>Mediabunny + MediaPipe + Sharp</h3>
+            <p>高性能媒体封装与 MP3 编码、端侧实时人像分割抠像、以及原生级图像处理与高速长截图拼接管线。</p>
+          </div>
+
+          <div class="arch-card reveal">
+            <div class="arch-badge">macOS 原生模块</div>
+            <h3>Swift 独立编译辅助进程</h3>
+            <p>包含原生屏幕截图、窗口列表获取、输入光标位置探测、剪贴板监听、状态栏系统/天气监控与全局 Toast。</p>
+          </div>
+
+          <div class="arch-card reveal">
+            <div class="arch-badge">Windows 原生模块</div>
+            <h3>C# + Koffi 原生互操作</h3>
+            <p>针对 Windows 深度优化的屏幕捕获、窗口枚举、任务栏录制计时条、系统监控与天气组件，体验同样原生。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/logo.png" alt="SnapRecord" width="24" height="24" class="brand-logo" />
+        <span>SnapRecord</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-muted">跨平台录屏、截图与桌面效率工具</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">核心能力</a>
+        <a href="#showcase">界面实拍</a>
+        <a href="#widgets">桌面微件</a>
+        <a href="#architecture">原生架构</a>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 灯箱预览弹窗 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭预览">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <img src="" alt="" id="lightboxImg" class="lightbox-img" />
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- 下载提示 Toast -->
+  <div class="download-toast" id="downloadToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
