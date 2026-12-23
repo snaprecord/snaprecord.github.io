@@ -19,7 +19,7 @@
     root.setAttribute('data-theme', theme);
     try {
       localStorage.setItem('snaprecord_web_theme', theme);
-    } catch (_) {}
+    } catch (_) { }
     syncThemeImages(theme);
   };
 
@@ -147,15 +147,15 @@
   const DOWNLOAD_CONFIG = {
     'mac-arm64': {
       label: 'SnapRecord macOS (Apple 芯片 · arm64)',
-      url: '#download-mac-arm64',
+      url: 'https://dl.snaprecord.cn/v1.0.0/SnapRecord-1.0.1-arm64.dmg',
     },
     'mac-x64': {
       label: 'SnapRecord macOS (Intel 芯片 · x64)',
-      url: '#download-mac-x64',
+      url: 'https://dl.snaprecord.cn/v1.0.0/SnapRecord-1.0.1-x64.dmg',
     },
     'win-x64': {
       label: 'SnapRecord Windows (x64 安装包)',
-      url: '#download-win-x64',
+      url: 'https://dl.snaprecord.cn/v1.0.0/SnapRecord-1.0.0-x64.dmg',
     },
   };
 
@@ -206,7 +206,7 @@
           if (/^arm$/i.test(hints.architecture)) return 'arm';
           if (/^x86$/i.test(hints.architecture)) return 'x86';
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     // 2. 兜底仅依赖明确的 WebGL 未屏蔽渲染器型号（避免 Safari 泛化 "Apple GPU" 误判）
@@ -221,7 +221,7 @@
           if (/intel|amd|radeon|nvidia/i.test(renderer)) return 'x86';
         }
       }
-    } catch (_) {}
+    } catch (_) { }
 
     // 无法确切判断时返回 null，不做猜测
     return null;

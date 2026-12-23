@@ -1,0 +1,25 @@
+{
+  "version": "1.0.1",
+  "minVersion": "1.0.0",
+  "releaseDate": "2026-12-23",
+  "forceUpdate": false,
+  "title": "SnapRecord v1.0.1 更新",
+  "notes": [
+    "新增自动检查更新与升级日志展示功能",
+    "优化录屏与截图稳定性"
+  ],
+  "downloads": {
+    "win32-x64": {
+      "url": "https://dl.snaprecord.cn/v1.0.1/SnapRecord-Setup-1.0.1-x64.exe",
+      "filename": "SnapRecord-Setup-1.0.1-x64.exe",
+      "sha256": "af6281e699b5feec39c7a9dd944388187b3753a9e2e0241e3e4c91ef27adc2d1",
+      "size": 87799780
+    },
+    "darwin-x64": {
+      "url": "https://dl.snaprecord.cn/v1.0.1/SnapRecord-1.0.1-x64.dmg",
+      "filename": "SnapRecord-1.0.1-x64.dmg",
+      "sha256": "78f653a520d53db767e640c168086348808689dfc09c4ca6023161c6b127ed36",
+      "size": 107638328
+    }
+  }
+}
