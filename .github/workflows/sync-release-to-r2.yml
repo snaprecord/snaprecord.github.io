@@ -1,0 +1,30 @@
+name: Sync Release Assets to R2
+
+on:
+  release:
+    types: [published, edited]
+
+jobs:
+  upload-to-r2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS CLI for Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          aws configure set aws_access_key_id "$AWS_ACCESS_KEY_ID"
+          aws configure set aws_secret_access_key "$AWS_SECRET_ACCESS_KEY"
+          aws configure set region auto
+
+      - name: Download Release Assets and Upload to R2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          BUCKET: ${{ secrets.R2_BUCKET_NAME }}
+          ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          mkdir -p ./assets
+          gh release download "$TAG" --dir ./assets --repo "${{ github.repository }}"
+          ls -lh ./assets
+          aws s3 cp ./assets "s3://${BUCKET}/${TAG}/" --recursive --endpoint-url "$ENDPOINT"
