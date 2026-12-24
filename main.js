@@ -147,11 +147,11 @@
   const DOWNLOAD_CONFIG = {
     'mac-arm64': {
       label: 'SnapRecord macOS (Apple 芯片 · arm64)',
-      url: 'https://dl.snaprecord.cn/v1.0.0/SnapRecord-1.0.1-arm64.dmg',
+      url: 'https://dl.snaprecord.cn/v1.0.0/SnapRecord-1.0.0-arm64.dmg',
     },
     'mac-x64': {
       label: 'SnapRecord macOS (Intel 芯片 · x64)',
-      url: 'https://dl.snaprecord.cn/v1.0.0/SnapRecord-1.0.1-x64.dmg',
+      url: 'https://dl.snaprecord.cn/v1.0.0/SnapRecord-1.0.0-x64.dmg',
     },
     'win-x64': {
       label: 'SnapRecord Windows (x64 安装包)',
